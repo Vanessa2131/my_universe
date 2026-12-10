@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0514">
+<title>Nuestro Universo ✨</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff9ecf;
+    --pink-glow: rgba(255, 158, 207, 0.6);
+    --blue: #a3c4ff;
+    --purple: #b794f6;
+    --bg-deep: #0a0514;
+    --bg-mid: #1a0b2e;
+    --text-soft: #e6e1f5;
+    --text-muted: #9d96b8;
+  }
+
+  * { 
+    margin: 0; padding: 0; box-sizing: border-box; 
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  html, body {
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  body {
+    background-color: var(--bg-deep);
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-soft);
+    overflow: hidden;
+    height: 100vh;
+    height: 100dvh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    touch-action: pan-y;
+  }
+
+  /* ====== FONDO ====== */
+  .galaxy-bg {
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 10%, rgba(183, 148, 246, 0.25) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(255, 158, 207, 0.2) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, var(--bg-mid) 0%, var(--bg-deep) 100%);
+    z-index: -6;
+  }
+
+  .nebula {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    z-index: -5;
+    animation: floatNebula 30s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .nebula-1 { width: 60vw; height: 60vw; max-width: 400px; max-height: 400px; background: var(--purple); top: -10%; left: -20%; }
+  .nebula-2 { width: 70vw; height: 70vw; max-width: 450px; max-height: 450px; background: var(--pink); bottom: -15%; right: -20%; animation-duration: 35s; animation-direction: alternate-reverse; }
+  .nebula-3 { width: 50vw; height: 50vw; max-width: 300px; max-height: 300px; background: var(--blue); top: 40%; left: 60%; opacity: 0.2; animation-duration: 40s; }
+
+  @keyframes floatNebula {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(50px, 40px) scale(1.15); }
+  }
+
+  .stars-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -4;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle linear infinite;
+    will-change: opacity, transform;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(0.6); }
+    50% { opacity: 0.9; transform: scale(1.2); }
+  }
+
+  .rain-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+  }
+  .falling-item {
+    position: absolute;
+    top: -10vh;
+    animation: fall linear forwards;
+    opacity: 0;
+    filter: blur(0.3px);
+    will-change: transform, opacity;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    15% { opacity: 0.7; }
+    85% { opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(180deg); opacity: 0; }
+  }
+
+  /* ====== HEADER (Título + Contador) ====== */
+  .header-wrap {
+    position: absolute;
+    top: max(20px, env(safe-area-inset-top));
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+    animation: fadeDown 1.2s ease-out;
+    padding: 0 20px;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .header-wrap h1 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 2.2rem;
+    color: #fff;
+    background: linear-gradient(135deg, #ffd6e8 0%, var(--pink) 50%, var(--purple) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px var(--pink-glow));
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  /* Contador de días */
+  .days-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 6px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 158, 207, 0.25);
+    border-radius: 30px;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 300;
+    box-shadow: 0 0 20px rgba(255, 158, 207, 0.15);
+  }
+  .days-counter .num {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--pink);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    text-shadow: 0 0 10px var(--pink-glow);
+  }
+
+  /* ====== CARRUSEL ====== */
+  .carousel-container {
+    width: 100%;
+    height: 60vh;
+    max-height: 560px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    z-index: 5;
+    margin-top: 70px;
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 18px;
+    padding: 0 calc(50vw - 140px);
+    transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+    cursor: grab;
+  }
+  .carousel-track:active { cursor: grabbing; }
+
+  .card {
+    width: 280px;
+    height: 100%;
+    max-height: 480px; /* Altura máxima para que no se estiren demasiado */
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px) saturate(1.2);
+    -webkit-backdrop-filter: blur(20px) saturate(1.2);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* 🔥 IMPORTANTE */
+    flex-shrink: 0;
+    transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                opacity 0.55s ease, 
+                box-shadow 0.55s ease;
+    transform: scale(0.85) translateY(10px);
+    opacity: 0.45;
+    position: relative;
+  }
+
+  .card.active::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: 1.5px;
+    background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.8;
+  }
+
+   .card.active {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    box-shadow: 
+      0 0 50px rgba(255, 158, 207, 0.25),
+      0 20px 50px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  .card-img {
+    width: 100%;
+    height: 60%; /* La imagen ocupa el 60% de la tarjeta */
+    object-fit: contain; /* Recorta los sobrantes manteniendo el centro */
+    object-position: center top; /* Centra horizontalmente y enfoca la parte superior (ideal para caras) */
+    display: block;
+    background-color: #1a0b2e;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 40%; /* El texto ocupa el 40% restante */
+    background: linear-gradient(to bottom, rgba(20, 10, 30, 0.3), rgba(5, 1, 10, 0.6));
+    box-sizing: border-box; /* Para que el padding no rompa la altura */
+  }
+
+  .card-content .quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: #fff;
+    line-height: 1.35;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    text-shadow: 0 0 20px rgba(255, 158, 207, 0.5);
+  }
+  .card-content .author {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    margin-top: 12px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 300;
+  }
+  .card-img.img-small {
+    object-fit: contain; /* Asegura que no se corte */
+    height: 50%; /* Reduce la altura de la imagen al 50% (antes era 60%) */
+    padding: 10px; /* Le da un poco de aire a la foto */
+    background: transparent; /* Quita el fondo oscuro para que se mezcle */
+  }
+
+  /* ====== INDICADORES ====== */
+  .indicators {
+    display: flex;
+    gap: 6px;
+    margin-top: 15px;
+    z-index: 10;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 20px;
+    max-width: 320px;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+    border: none;
+  }
+  .dot.active {
+    background: var(--pink);
+    box-shadow: 0 0 12px var(--pink-glow);
+    width: 22px;
+    border-radius: 10px;
+  }
+
+  /* ====== BOTÓN SORPRESA (oculto hasta el final) ====== */
+  .surprise-btn-wrap {
+    position: absolute;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    opacity: 0;
+    z-index: 15;
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    pointer-events: none;
+  }
+  .surprise-btn-wrap.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .surprise-btn {
+    padding: 14px 28px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 
+      0 8px 30px rgba(255, 158, 207, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    animation: pulseSurprise 2s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  @keyframes pulseSurprise {
+    0%, 100% { transform: scale(1); box-shadow: 0 8px 30px rgba(255, 158, 207, 0.5); }
+    50% { transform: scale(1.05); box-shadow: 0 12px 40px rgba(255, 158, 207, 0.8); }
+  }
+
+  /* ====== BOTÓN DE MÚSICA ====== */
+  .music-btn {
+    position: fixed;
+    bottom: max(25px, env(safe-area-inset-bottom));
+    right: 22px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: rgba(20, 10, 30, 0.6);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 158, 207, 0.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 20;
+    box-shadow: 
+      0 0 20px rgba(255, 158, 207, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .music-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: var(--pink);
+    transition: transform 0.3s;
+  }
+  .music-btn.playing {
+    background: rgba(255, 158, 207, 0.25);
+    box-shadow: 0 0 35px var(--pink-glow);
+    animation: pulseMusic 2s ease-in-out infinite;
+  }
+  .music-btn.playing svg { animation: spin 4s linear infinite; }
+  @keyframes pulseMusic {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Instrucción */
+  .instruction {
+    position: absolute;
+    bottom: max(90px, calc(env(safe-area-inset-bottom) + 70px));
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(10px);
+    padding: 8px 18px;
+    border-radius: 20px;
+    z-index: 10;
+    animation: fadeInOut 4s ease-in-out infinite;
+    pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    letter-spacing: 1px;
+    font-weight: 300;
+    white-space: nowrap;
+    transition: opacity 0.4s;
+  }
+  @keyframes fadeInOut {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.9; }
+  }
+
+  /* ====== MODAL SORPRESA FINAL ====== */
+  .final-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: rgba(10, 5, 20, 0.85);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s ease;
+  }
+  .final-modal.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .final-card {
+    background: linear-gradient(135deg, rgba(255, 158, 207, 0.12), rgba(183, 148, 246, 0.12));
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 158, 207, 0.35);
+    border-radius: 30px;
+    padding: 45px 30px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 
+      0 0 80px rgba(255, 158, 207, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    transform: scale(0.85) translateY(20px);
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+  }
+  .final-modal.open .final-card {
+    transform: scale(1) translateY(0);
+  }
+
+  .final-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue), var(--pink));
+    background-size: 300% 300%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: borderGlow 4s linear infinite;
+  }
+  @keyframes borderGlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .final-heart {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    display: inline-block;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px var(--pink-glow));
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    20% { transform: scale(1.15); }
+    40% { transform: scale(1); }
+    60% { transform: scale(1.1); }
+    80% { transform: scale(1); }
+  }
+
+  .final-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #ffd6e8, var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px var(--pink-glow));
+    line-height: 1.2;
+  }
+
+  .final-card p {
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 10px;
+  }
+  .final-card .signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--pink);
+    font-size: 1rem;
+    margin-top: 20px;
+    text-shadow: 0 0 15px var(--pink-glow);
+  }
+
+  .close-final-btn {
+    margin-top: 25px;
+    padding: 12px 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 158, 207, 0.4);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .close-final-btn:hover {
+    background: rgba(255, 158, 207, 0.2);
+    box-shadow: 0 0 20px var(--pink-glow);
+  }
+
+  /* Confeti de corazones para el modal */
+  .confetti-heart {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99;
+    font-size: 20px;
+    animation: confettiFloat 3s ease-out forwards;
+    opacity: 0;
+  }
+  @keyframes confettiFloat {
+    0% { transform: translate(0, 0) scale(0) rotate(0deg); opacity: 0; }
+    15% { opacity: 1; transform: translate(var(--tx, 0), var(--ty, 0)) scale(1.2) rotate(180deg); }
+    100% { transform: translate(calc(var(--tx, 0) * 3), calc(var(--ty, 0) * 3)) scale(0.5) rotate(720deg); opacity: 0; }
+  }
+
+  @media (max-width: 380px) {
+    .header-wrap h1 { font-size: 1.9rem; }
+    .card { width: 260px; }
+    .card-content .quote { font-size: 1.1rem; }
+    .carousel-track { padding: 0 calc(50vw - 130px); }
+    .final-card { padding: 35px 22px; }
+    .final-card h2 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="galaxy-bg"></div>
+<div class="nebula nebula-1"></div>
+<div class="nebula nebula-2"></div>
+<div class="nebula nebula-3"></div>
+<div class="stars-layer" id="starsLayer"></div>
+<div class="rain-container" id="rainContainer"></div>
+
+<!-- HEADER con contador -->
+<div class="header-wrap">
+  <h1>Nuestro Universo</h1>
+  <div class="days-counter">
+    <span>Juntos desde hace</span>
+    <span class="num" id="daysNumber">0</span>
+    <span>días</span>
+  </div>
+</div>
+
+<!-- CARRUSEL -->
+<div class="carousel-container">
+  <div class="carousel-track" id="carouselTrack">
+
+    <div class="card">
+      <img src="fotos/foto1.jpeg" class="card-img" alt="Foto 1">
+      <div class="card-content">
+        <div class="quote">"Eres mi lugar favorito en el universo"</div>
+        <div class="author">— Para ti</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="fotos/foto2.jpeg" class="card-img" alt="Foto 2">
+      <div class="card-content">
+        <div class="quote">""</div>
+        <div class="author">— Siempre</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="fotos/foto3.jpeg" class="card-img" alt="Foto 3">
+      <div class="card-content">
+        <div class="quote">"Un universo juntos, sin límites"</div>
+        <div class="author">— Mi persona</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="fotos/foto9.jpeg" class="card-img img-small" alt="Foto 9">
+      <div class="card-content">
+        <div class="quote">"Mi refugio perfecto eres tú"</div>
+        <div class="author">— Mi paz</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="fotos/foto4.jpeg" class="card-img" alt="Foto 4">
+      <div class="card-content">
+        <div class="quote">"Cada día a tu lado es un regalo"</div>
+        <div class="author">— Mi vida</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="fotos/foto11.jpeg" class="card-img" alt="Foto 11">
+      <div class="card-content">
+        <div class="quote">"Mi sueño hecho realidad"</div>
+        <div class="author">— Mi casualidad</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="fotos/foto5.jpeg" class="card-img" alt="Foto 5">
+      <div class="card-content">
+        <div class="quote">"Brillas más que cualquier estrella"</div>
+        <div class="author">— Mi refugio</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="fotos/foto12.jpeg" class="card-img" alt="Foto 12">
+      <div class="card-content">
+        <div class="quote">"Te amo más allá de las estrellas"</div>
+        <div class="author">— Para siempre</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="fotos/foto6.jpeg" class="card-img" alt="Foto 6">
+      <div class="card-content">
+        <div class="quote">"Magia en cada momento contigo"</div>
+        <div class="author">— Para siempre</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="fotos/foto13.jpeg" class="card-img" alt="Foto 13">
+      <div class="card-content">
+        <div class="quote">"Mi sueño hecho realidad"</div>
+        <div class="author">— Mi casualidad</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="fotos/foto7.jpeg" class="card-img" alt="Foto 7">
+      <div class="card-content">
+        <div class="quote">"Mi felicidad tiene tu nombre"</div>
+        <div class="author">— Mi amor</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="fotos/foto8.jpeg" class="card-img" alt="Foto 8">
+      <div class="card-content">
+        <div class="quote">"Eres todo lo que necesito"</div>
+        <div class="author">— Mi universo</div>
+      </div>
+    </div>
+
+    
+
+    <div class="card">
+      <img src="fotos/foto10.jpeg" class="card-img" alt="Foto 10">
+      <div class="card-content">
+        <div class="quote">"Contigo todo es mejor"</div>
+        <div class="author">— Mi destino</div>
+      </div>
+    </div>
+
+    
+
+    
+
+    
+
+    <div class="card">
+      <img src="fotos/foto14.jpeg" class="card-img" alt="Foto 14">
+      <div class="card-content">
+        <div class="quote">"Te amo más allá de las estrellas"</div>
+        <div class="author">— Para siempre</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="fotos/foto15.jpeg" class="card-img" alt="Foto 15">
+      <div class="card-content">
+        <div class="quote">"Mi sueño hecho realidad"</div>
+        <div class="author">— Mi casualidad</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="fotos/foto16.jpeg" class="card-img" alt="Foto 16">
+      <div class="card-content">
+        <div class="quote">"Tu sonrisa ilumina más que mil estrellas"</div>
+        <div class="author">— Para siempre</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="indicators" id="indicators"></div>
+
+<!-- Instrucción inicial -->
+<div class="instruction" id="instruction">Desliza ↔</div>
+
+<!-- Botón de sorpresa final (oculto hasta llegar al final) -->
+<div class="surprise-btn-wrap" id="surpriseBtnWrap">
+  <button class="surprise-btn" onclick="openFinal()">
+    <span>✨</span> Abrir mi regalo <span>✨</span>
+  </button>
+</div>
+
+<!-- Botón música -->
+<button class="music-btn" id="musicBtn" aria-label="Reproducir música">
+  <svg viewBox="0 0 24 24">
+    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+  </svg>
+</button>
+
+<audio id="bgMusic" loop>
+  <source src="musica/nuestra_cancion.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ====== MODAL SORPRESA ====== -->
+<div class="final-modal" id="finalModal">
+  <div class="final-card">
+    <div class="final-heart">💖</div>
+    <h2>Este universo es tuyo</h2>
+    <p>Cada estrella que ves aquí guarda un pedacito de lo mucho que significas para mí.</p>
+    <p>Gracias por existir, por ser mi refugio y por hacer que cada día valga la pena.</p>
+    <div class="signature">— Te amo, siempre.</div>
+    <button class="close-final-btn" onclick="closeFinal()">Cerrar con cariño</button>
+  </div>
+</div>
+
+<script>
+  /* ===== ESTRELLAS ===== */
+  const starsLayer = document.getElementById('starsLayer');
+  const starCount = window.innerWidth < 500 ? 120 : 200;
+  for (let i = 0; i < starCount; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2 + 0.5;
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+    star.style.left = Math.random() * 100 + 'vw';
+    star.style.top = Math.random() * 100 + 'vh';
+    star.style.animationDuration = (Math.random() * 4 + 2) + 's';
+    star.style.animationDelay = Math.random() * 3 + 's';
+    starsLayer.appendChild(star);
+  }
+
+  /* ===== LLUVIA ===== */
+  const rainContainer = document.getElementById('rainContainer');
+  const emojis = ['❤️', '💖', '💙', '✨', '⭐', '🌟', '💫'];
+  
+  function createFallingItem() {
+    const item = document.createElement('div');
+    item.className = 'falling-item';
+    item.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    item.style.left = Math.random() * 100 + 'vw';
+    const size = Math.random() * 10 + 10;
+    item.style.fontSize = size + 'px';
+    const duration = Math.random() * 6 + 7;
+    item.style.animationDuration = duration + 's';
+    item.style.animationDelay = Math.random() * 2 + 's';
+    rainContainer.appendChild(item);
+    setTimeout(() => item.remove(), (duration + 3) * 1000);
+  }
+
+  setInterval(createFallingItem, 600);
+  for (let i = 0; i < 5; i++) setTimeout(createFallingItem, i * 300);
+
+  /* ===== CONTADOR DE DÍAS ===== */
+  // ⚠️ EDITA ESTA FECHA: Año, Mes (0=Enero, 11=Diciembre), Día
+  const FECHA_INICIO = new Date(2022, 7, 9); // Ejemplo: 1 de Enero de 2023
+  
+  function updateDays() {
+    const hoy = new Date();
+    const diffMs = hoy - FECHA_INICIO;
+    const dias = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    document.getElementById('daysNumber').textContent = dias.toLocaleString('es-MX');
+  }
+  updateDays();
+
+  /* ===== CARRUSEL ===== */
+  const track = document.getElementById('carouselTrack');
+  const cards = document.querySelectorAll('.card');
+  const indicatorsContainer = document.getElementById('indicators');
+  const surpriseBtnWrap = document.getElementById('surpriseBtnWrap');
+  const instruction = document.getElementById('instruction');
+  
+  let currentIndex = 0;
+  const totalCards = cards.length;
+  let surpriseShown = false;
+
+  cards.forEach((_, index) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (index === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goToSlide(index));
+    indicatorsContainer.appendChild(dot);
+  });
+
+  const dots = document.querySelectorAll('.dot');
+
+  function getCardOffset(index) {
+    const cardWidth = cards[0].offsetWidth;
+    const gap = 18;
+    return -(index * (cardWidth + gap));
+  }
+
+  function updateCarousel(animate = true) {
+    track.style.transition = animate 
+      ? 'transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94)' 
+      : 'none';
+    track.style.transform = `translateX(${getCardOffset(currentIndex)}px)`;
+
+    cards.forEach((card, i) => card.classList.toggle('active', i === currentIndex));
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+
+    // Si llegamos a la última tarjeta, mostrar el botón sorpresa
+    if (currentIndex === totalCards - 1 && !surpriseShown) {
+      surpriseShown = true;
+      setTimeout(() => {
+        surpriseBtnWrap.classList.add('visible');
+        instruction.style.opacity = '0';
+      }, 400);
+    }
+  }
+
+  function goToSlide(index) {
+    if (index < 0) index = 0;
+    if (index >= totalCards) index = totalCards - 1;
+    currentIndex = index;
+    updateCarousel();
+  }
+
+  let isDragging = false, startPos = 0;
+
+  function startDrag(e) {
+    isDragging = true;
+    startPos = getPositionX(e);
+    track.style.transition = 'none';
+  }
+  function moveDrag(e) {
+    if (!isDragging) return;
+    const diff = getPositionX(e) - startPos;
+    track.style.transform = `translateX(${getCardOffset(currentIndex) + diff}px)`;
+  }
+  function endDrag(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    const diff = getPositionX(e) - startPos;
+    if (diff < -50) goToSlide(currentIndex + 1);
+    else if (diff > 50) goToSlide(currentIndex - 1);
+    else updateCarousel();
+  }
+  function getPositionX(e) {
+    return e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+  }
+
+  track.addEventListener('mousedown', startDrag);
+  track.addEventListener('touchstart', startDrag, { passive: true });
+  track.addEventListener('mouseup', endDrag);
+  track.addEventListener('touchend', endDrag);
+  track.addEventListener('mouseleave', endDrag);
+  track.addEventListener('mousemove', moveDrag);
+  track.addEventListener('touchmove', moveDrag, { passive: true });
+
+  setTimeout(() => updateCarousel(false), 100);
+  window.addEventListener('resize', () => updateCarousel(false));
+
+  /* ===== MODAL SORPRESA ===== */
+  const finalModal = document.getElementById('finalModal');
+
+  function openFinal() {
+    finalModal.classList.add('open');
+    lanzarConfeti();
+  }
+  function closeFinal() {
+    finalModal.classList.remove('open');
+  }
+  // Cerrar tocando el fondo
+  finalModal.addEventListener('click', (e) => {
+    if (e.target === finalModal) closeFinal();
+  });
+
+  function lanzarConfeti() {
+    const symbols = ['💖', '✨', '💕', '🌟', '💫', '❤️', '🌸'];
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+    
+    for (let i = 0; i < 50; i++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.className = 'confetti-heart';
+        h.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+        h.style.left = centerX + 'px';
+        h.style.top = centerY + 'px';
+        h.style.setProperty('--tx', (Math.random() * 400 - 200) + 'px');
+        h.style.setProperty('--ty', (Math.random() * 400 - 200) + 'px');
+        h.style.fontSize = (Math.random() * 20 + 15) + 'px';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 3500);
+      }, i * 40);
+    }
+  }
+
+  /* ===== MÚSICA ===== */
+  const music = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('musicBtn');
+  let isPlaying = false;
+
+  function toggleMusic() {
+    if (isPlaying) {
+      music.pause();
+      musicBtn.classList.remove('playing');
+    } else {
+      music.play().then(() => {
+        musicBtn.classList.add('playing');
+      }).catch(err => console.log(err));
+    }
+    isPlaying = !isPlaying;
+  }
+
+  musicBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMusic();
+  });
+
+  document.body.addEventListener('click', function initAudio() {
+    if (!isPlaying && music.paused) {
+      music.volume = 0.09;
+      music.play().then(() => {
+        isPlaying = true;
+        musicBtn.classList.add('playing');
+      }).catch(() => {});
+    }
+    document.body.removeEventListener('click', initAudio);
+  }, { once: true });
+</script>
+</body>
+</html>
